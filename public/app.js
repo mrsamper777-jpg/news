@@ -231,7 +231,7 @@ async function load(reset) {
   if (site) params.set('site', site);
 
   try {
-    const response = await fetch('/api/news?' + params);
+    const response = await fetch('/api/news?' + params, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error();
     const data = await response.json();
     if (currentRequest !== requestId) return;

@@ -52,32 +52,46 @@ async function loadFeed(name) {
   if (hit && hit.exp > Date.now()) return hit.items;
   if (inflight.has(name)) return inflight.get(name);
   const p = (async () => {
+    let timeout;
+    const controller = new AbortController();
+    const timedOut = new Promise((_, reject) => {
+      timeout = setTimeout(() => {
+        controller.abort();
+        reject(new Error('feed timeout'));
+      }, 8000);
+    });
     try {
-      const r = await fetch(FEEDS[name], {
-        signal: AbortSignal.timeout(8000),
-        headers: { 'user-agent': 'Mozilla/5.0 (compatible; NewsSite/1.1)', accept: 'application/rss+xml, application/xml, text/xml' },
-      });
-      if (!r.ok) throw new Error('upstream ' + r.status);
-      const xml = parser.parse(await r.text());
-      const items = arr(xml?.rss?.channel?.item).map((it) => {
-        const d = new Date(txt(it.pubDate) || txt(it['dc:date']));
-        const url = safeUrl(txt(it.link).trim());
-        return {
-          id: url,
-          title: clean(txt(it.title)),
-          summary: clean(txt(it.description)).slice(0, 300),
-          url,
-          image: pickImage(it),
-          site: name,
-          date: isNaN(d) ? '' : d.toISOString(),
-        };
-      }).filter((a) => a.url && a.title);
-      cache.set(name, { items, exp: Date.now() + TTL });
-      return items;
+      return await Promise.race([
+        (async () => {
+          const r = await fetch(FEEDS[name], {
+            signal: controller.signal,
+            headers: { 'user-agent': 'Mozilla/5.0 (compatible; NewsSite/1.1)', accept: 'application/rss+xml, application/xml, text/xml' },
+          });
+          if (!r.ok) throw new Error('upstream ' + r.status);
+          const xml = parser.parse(await r.text());
+          const items = arr(xml?.rss?.channel?.item).map((it) => {
+            const d = new Date(txt(it.pubDate) || txt(it['dc:date']));
+            const url = safeUrl(txt(it.link).trim());
+            return {
+              id: url,
+              title: clean(txt(it.title)),
+              summary: clean(txt(it.description)).slice(0, 300),
+              url,
+              image: pickImage(it),
+              site: name,
+              date: isNaN(d) ? '' : d.toISOString(),
+            };
+          }).filter((a) => a.url && a.title);
+          cache.set(name, { items, exp: Date.now() + TTL });
+          return items;
+        })(),
+        timedOut,
+      ]);
     } catch (e) {
       if (hit) return hit.items; // отдаём устаревшее, если источник упал
       throw e;
     } finally {
+      clearTimeout(timeout);
       inflight.delete(name);
     }
   })();
