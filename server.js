@@ -7,7 +7,7 @@ const { XMLParser } = require('fast-xml-parser');
 const path = require('path');
 const fs = require('fs');
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 80;
 const TTL = (Number(process.env.CACHE_TTL) || 300) * 1000;
 const PER_PAGE = 12;
 const INDEX_HTML = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
