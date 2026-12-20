@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Codebase — Noticias con fuentes claras</title>
+  <meta name="description" content="Titulares y extractos de medios en español, con atribución y enlace directo a cada publicación original.">
+  <meta name="application-name" content="Codebase">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Codebase">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Codebase — Noticias con fuentes claras">
+  <meta property="og:description" content="Titulares y extractos de medios en español, con atribución y enlace directo a cada publicación original.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Codebase — Noticias con fuentes claras">
+  <meta name="twitter:description" content="Titulares y extractos de medios en español, con atribución y enlace directo a cada publicación original.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <script src="/theme.js?v=4"></script>
+  <link rel="stylesheet" href="/style.css?v=4">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <a href="/" class="brand" aria-label="Codebase, inicio">
+        <span class="brand-mark">C</span>
+        <span class="brand-copy">
+          <strong>CODEBASE</strong>
+          <span>Noticias con fuentes claras</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="edition-label">EDICIÓN EN ESPAÑOL <i></i> ESPAÑA</span>
+        <button id="theme" class="icon-button" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="nav-shell" class="nav-shell">
+      <nav id="chips" class="source-nav" aria-label="Filtrar por medio"></nav>
+      <button id="saved-toggle" class="saved-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.75h12v17l-6-4-6 4z"/></svg>
+        Guardados <span id="saved-count">0</span>
+      </button>
+    </div>
+    <form id="search-form" class="search-bar" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" maxlength="100" placeholder="Busca un tema o una noticia" aria-label="Buscar noticias">
+      <button id="clear" type="button" aria-label="Borrar búsqueda">Borrar</button>
+      <kbd>/</kbd>
+    </form>
+  </header>
+
+  <main class="page-shell">
+    <section id="listing-heading" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> ACTUALIDAD, DESDE SUS FUENTES</p>
+        <h1 id="listing-title">Las noticias,<br><em>bien conectadas.</em></h1>
+        <p class="hero-description">Titulares y extractos publicados por medios en español. Cada historia te lleva a la fuente original.</p>
+      </div>
+      <div class="hero-note">
+        <span id="source-count" class="hero-note-number">05<span> FUENTES</span></span>
+        <p>Un resumen independiente.<br>Las historias pertenecen a sus medios.</p>
+        <a href="/about.html">Cómo funciona <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="feed-section" aria-labelledby="section-title">
+      <div id="section-topline" class="section-topline">
+        <div>
+          <p class="section-kicker">EL PANORAMA DE HOY</p>
+          <h2 id="section-title">Últimas historias</h2>
+        </div>
+        <div class="feed-tools">
+          <div class="feed-status"><span class="status-dot"></span><span id="meta" aria-live="polite">Conectando con las fuentes</span></div>
+          <button id="refresh" class="tool-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a6.5 6.5 0 0 1 10.8-2L20 12M4 12l3.1 5a6.5 6.5 0 0 0 10.8-2"/></svg>
+            Actualizar
+          </button>
+          <button id="layout-toggle" class="tool-button layout-toggle" type="button" aria-pressed="false" title="Cambiar vista">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="8" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg>
+            <span>Cuadrícula</span>
+          </button>
+        </div>
+      </div>
+      <p id="site-intro" class="site-intro">Codebase reúne titulares y extractos de RSS; no publica los artículos completos. Consulta cada historia en el medio que la publicó.</p>
+      <section id="grid" class="news-grid" aria-live="polite"></section>
+      <div id="state" class="state" hidden></div>
+      <div class="load-wrap">
+        <button id="more" class="more-button" type="button" hidden>Ver más historias <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a href="/" class="footer-brand">CODEBASE<span> / NEWS</span></a>
+      <p>Un lugar para encontrar las historias.<br>La noticia completa vive en su fuente.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© CODEBASE · Agregador independiente</span>
+      <nav class="footer-links" aria-label="Información del sitio">
+        <a href="/about.html">Sobre el proyecto</a>
+        <a href="/privacy.html">Privacidad</a>
+        <a href="mailto:admin@codebase.com">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button id="top" type="button" aria-label="Volver arriba">↑</button>
+  <script src="/app.js?v=4"></script>
+</body>
+</html>

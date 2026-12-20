@@ -75,7 +75,7 @@ async function loadFeed(name) {
             return {
               id: url,
               title: clean(txt(it.title)),
-              summary: clean(txt(it.description)).slice(0, 300),
+              summary: clean(txt(it.description)).slice(0, 900),
               url,
               image: pickImage(it),
               site: name,
@@ -242,7 +242,11 @@ app.get('/', async (req, res, next) => {
     .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${safeDescription}">`)
     .replace(/<meta name="twitter:card" content="[^"]*">/, `<meta name="twitter:card" content="${safeImage ? 'summary_large_image' : 'summary'}">`)
     .replace(/id="listing-heading"[^>]*>/, 'id="listing-heading" hidden>')
-    .replace(/<section id="grid" class="news-grid"[^>]*><\/section>/, '<section id="grid" class="news-grid"></section>');
+    .replace(/id="section-topline"[^>]*>/, 'id="section-topline" hidden>')
+    .replace(/id="nav-shell"[^>]*>/, 'id="nav-shell" hidden>')
+    .replace(/id="search-form"[^>]*>/, 'id="search-form" class="search-bar" role="search" hidden')
+    .replace(/<p id="site-intro"[^>]*>[\s\S]*?<\/p>/, '<p id="site-intro" hidden></p>')
+    .replace(/<section id="grid" class="news-grid" aria-live="polite"><\/section>/, '<section id="grid" class="news-grid article-grid" aria-live="polite"></section>');
 
   const socialTags = [
     `<link rel="canonical" href="${safeCanonical}">`,
@@ -267,8 +271,8 @@ app.get('/', async (req, res, next) => {
   const summary = article.summary
     ? `<p class="article-deck">${escapeHtml(article.summary)}</p>`
     : '';
-  const body = `<article class="article-page"><a href="/" class="back-link">Volver a noticias</a>${image}<header class="article-header"><div class="article-byline"><strong>${escapeHtml(article.site)}</strong>${article.date ? `<time>${escapeHtml(article.date)}</time>` : ''}</div><h1>${escapeHtml(article.title)}</h1>${summary}</header><div class="article-body"><p>Resumen publicado por ${escapeHtml(article.site)}.</p><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="original-link">Leer la publicación original en ${escapeHtml(article.site)}</a></div></article>`;
-  html = html.replace('<section id="grid" class="news-grid"></section>', `<section id="grid" class="news-grid">${body}</section>`);
+  const body = `<article class="article-page"><a href="/" class="back-link">Volver a titulares</a><header class="article-header"><div class="article-byline"><span class="source-label">${escapeHtml(article.site)}</span>${article.date ? `<time>${escapeHtml(article.date)}</time>` : ''}</div><h1>${escapeHtml(article.title)}</h1></header>${image}<div class="article-body">${summary || '<p class="article-deck">El medio original no incluyó un extracto para esta noticia.</p>'}<p class="article-note">Este es el extracto disponible en el canal RSS de ${escapeHtml(article.site)}. El artículo completo se encuentra en la publicación original.</p><div class="article-actions"><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="original-link">Leer el artículo completo en ${escapeHtml(article.site)} <span aria-hidden="true">↗</span></a></div></div></article>`;
+  html = html.replace('<section id="grid" class="news-grid article-grid" aria-live="polite"></section>', `<section id="grid" class="news-grid article-grid" aria-live="polite">${body}</section>`);
   res.type('html').send(html);
 });
 
