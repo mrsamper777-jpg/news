@@ -1,0 +1,17 @@
+{
+  "name": "Codebase — Noticias en español",
+  "short_name": "Codebase",
+  "description": "Noticias recientes en español, reunidas en un solo lugar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

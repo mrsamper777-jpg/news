@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noticias en español — Codebase</title>
+<meta name="description" content="Noticias recientes en español de BBC Mundo, El País, DW Español, elDiario.es y 20minutos, reunidas en un solo lugar.">
+<meta name="application-name" content="Codebase">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#18181b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Codebase">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Noticias en español — Codebase">
+<meta property="og:description" content="Noticias recientes en español de medios de confianza, reunidas en un solo lugar.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Noticias en español — Codebase">
+<meta name="twitter:description" content="Noticias recientes en español de medios de confianza, reunidas en un solo lugar.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="relative min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-indigo-100/70 via-violet-50/40 to-transparent dark:from-indigo-500/10 dark:via-violet-500/5"></div>
+
+<header class="sticky top-0 z-20 border-b border-zinc-200/70 bg-white/80 backdrop-blur-xl dark:border-zinc-800/70 dark:bg-zinc-950/80">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-3 px-4 pt-3">
+    <a href="/" class="flex items-center gap-2.5">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-lg shadow-lg shadow-indigo-500/30">📰</span>
+      <span class="font-serif text-xl font-bold tracking-tight">Codebase<span class="text-indigo-500">.</span></span>
+    </a>
+
+    <div id="search" class="relative order-last w-full sm:order-none sm:ml-4 sm:w-auto sm:flex-1 sm:max-w-xl">
+      <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" inputmode="search" autocomplete="off" maxlength="100" placeholder="Buscar noticias…" aria-label="Buscar"
+        class="w-full rounded-full border border-zinc-200 bg-zinc-100/80 py-2.5 pl-10 pr-16 text-sm outline-none transition placeholder:text-zinc-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-500/15 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:border-indigo-500 dark:focus:bg-zinc-900">
+      <button id="clear" type="button" aria-label="Borrar" class="absolute right-3 top-1/2 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-zinc-400 hover:bg-zinc-200 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200">✕</button>
+      <kbd id="kbd" class="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-zinc-300 px-1.5 text-xs text-zinc-400 sm:block dark:border-zinc-700">/</kbd>
+    </div>
+
+    <button id="theme" type="button" aria-label="Cambiar tema" class="ml-auto grid h-10 w-10 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-100 sm:ml-0 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800">
+      <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+    </button>
+  </div>
+  <nav id="chips" aria-label="Fuentes" class="no-scrollbar mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3"></nav>
+</header>
+
+<main class="mx-auto max-w-6xl px-4 pb-16 pt-8">
+  <div id="listing-heading" class="mb-6 flex flex-wrap items-end justify-between gap-2">
+    <h1 id="listing-title" class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">Últimas noticias</h1>
+    <p id="meta" class="text-sm text-zinc-500 dark:text-zinc-400" aria-live="polite"></p>
+  </div>
+  <div id="grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  <div id="state" class="hidden py-20 text-center"></div>
+  <div class="mt-10 flex justify-center">
+    <button id="more" type="button" class="hidden rounded-full bg-gradient-to-r from-indigo-500 to-violet-600 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:shadow-xl hover:shadow-indigo-500/30 active:scale-95 disabled:cursor-wait disabled:opacity-60">Ver más noticias</button>
+  </div>
+</main>
+
+<footer class="border-t border-zinc-200 py-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-500">
+  Los titulares y resúmenes pertenecen a sus medios; cada tarjeta enlaza a la fuente original.
+</footer>
+
+<button id="top" type="button" aria-label="Subir" class="pointer-events-none fixed bottom-6 right-6 grid h-11 w-11 translate-y-4 place-items-center rounded-full bg-zinc-900 text-white opacity-0 shadow-lg transition dark:bg-white dark:text-zinc-900">↑</button>
+
+<script src="/app.js"></script>
+</body>
+</html>

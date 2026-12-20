@@ -1,0 +1,21 @@
+{
+  "name": "news-site",
+  "version": "1.2.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./public/style.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./public/style.css --watch",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "fast-xml-parser": "^4.4.1",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
