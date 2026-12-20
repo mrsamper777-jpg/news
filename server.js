@@ -7,7 +7,7 @@ const { XMLParser } = require('fast-xml-parser');
 const path = require('path');
 const fs = require('fs');
 
-const PORT = 80;
+const PORT = Number(process.env.PORT) || 80;
 const TTL = (Number(process.env.CACHE_TTL) || 300) * 1000;
 const PER_PAGE = 12;
 const INDEX_HTML = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
@@ -227,8 +227,8 @@ app.get('/', async (req, res, next) => {
     .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${safeTitle}">`)
     .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${safeDescription}">`)
     .replace(/<meta name="twitter:card" content="[^"]*">/, `<meta name="twitter:card" content="${safeImage ? 'summary_large_image' : 'summary'}">`)
-    .replace(/<div id="listing-heading" class="[^"]*">/, '<div id="listing-heading" class="hidden">')
-    .replace(/<div id="grid" class="grid[^"]*"><\/div>/, '<div id="grid" class="block"></div>');
+    .replace(/id="listing-heading"[^>]*>/, 'id="listing-heading" hidden>')
+    .replace(/<section id="grid" class="news-grid"[^>]*><\/section>/, '<section id="grid" class="news-grid"></section>');
 
   const socialTags = [
     `<link rel="canonical" href="${safeCanonical}">`,
@@ -248,13 +248,13 @@ app.get('/', async (req, res, next) => {
   html = html.replace('</head>', `${socialTags}\n<script type="application/ld+json">${structuredData}</script>\n</head>`);
 
   const image = safeImage
-    ? `<img src="${escapeHtml(safeImage)}" alt="" class="mt-8 aspect-[16/9] w-full rounded-3xl object-cover">`
+    ? `<img src="${escapeHtml(safeImage)}" alt="" class="article-image" referrerpolicy="no-referrer">`
     : '';
   const summary = article.summary
-    ? `<p class="mt-6 text-lg leading-relaxed text-zinc-600">${escapeHtml(article.summary)}</p>`
+    ? `<p class="article-deck">${escapeHtml(article.summary)}</p>`
     : '';
-  const body = `<article class="mx-auto max-w-3xl"><a href="/" class="text-sm font-semibold">← Volver a noticias</a>${image}<div class="py-8"><p class="mb-5 text-sm">${escapeHtml(article.site)}${article.date ? ` · ${escapeHtml(article.date)}` : ''}</p><h1 class="font-serif text-3xl font-bold sm:text-4xl">${escapeHtml(article.title)}</h1>${summary}<p class="mt-6 text-sm text-zinc-500">Resumen publicado por ${escapeHtml(article.site)}.</p><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-block font-semibold">Ver publicación original en ${escapeHtml(article.site)} ↗</a></div></article>`;
-  html = html.replace('<div id="grid" class="block"></div>', `<div id="grid" class="block">${body}</div>`);
+  const body = `<article class="article-page"><a href="/" class="back-link">Volver a noticias</a>${image}<header class="article-header"><div class="article-byline"><strong>${escapeHtml(article.site)}</strong>${article.date ? `<time>${escapeHtml(article.date)}</time>` : ''}</div><h1>${escapeHtml(article.title)}</h1>${summary}</header><div class="article-body"><p>Resumen publicado por ${escapeHtml(article.site)}.</p><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="original-link">Leer la publicación original en ${escapeHtml(article.site)}</a></div></article>`;
+  html = html.replace('<section id="grid" class="news-grid"></section>', `<section id="grid" class="news-grid">${body}</section>`);
   res.type('html').send(html);
 });
 
